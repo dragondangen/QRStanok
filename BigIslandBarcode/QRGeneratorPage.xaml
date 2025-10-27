@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             x:Class="BigIslandBarcode.QRGeneratorPage"
+             Title="QR Code Generator"
+             BackgroundColor="#f0f0f0">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+            
+            <!-- Header -->
+            <Label Text="QR Code Generator" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#333" />
+            
+            <!-- Text Input Section -->
+            <Border BackgroundColor="White" 
+                    StrokeThickness="0"
+                    Padding="15" 
+                    StrokeShape="RoundRectangle 10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.1"/>
+                </Border.Shadow>
+                <StackLayout Spacing="15">
+                    <Label Text="Enter machine name to generate QR code:" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#333" />
+                    
+                    <Editor x:Name="TextInput" 
+                            Placeholder="Введите название станка..." 
+                            HeightRequest="100" 
+                            FontSize="14" 
+                            BackgroundColor="#f8f8f8"
+                            TextColor="#333" 
+                            PlaceholderColor="#6e5050"/>
+                    
+                    <Button Text="Generate QR Code" 
+                            BackgroundColor="#007bff" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            HeightRequest="45" 
+                            FontSize="16" 
+                            Clicked="GenerateQRCode_Clicked" />
+                </StackLayout>
+            </Border>
+            
+            <!-- QR Code Display Section -->
+            <Border BackgroundColor="White" 
+                    StrokeThickness="0"
+                    Padding="20" 
+                    StrokeShape="RoundRectangle 10"
+                    IsVisible="False"
+                    x:Name="QRCodeFrame">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.1"/>
+                </Border.Shadow>
+                <StackLayout Spacing="15">
+                    <Label Text="Generated QR Code:" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#333" 
+                           HorizontalOptions="Center" />
+                    
+                    <zxing:BarcodeGeneratorView
+                        x:Name="QRCodeGenerator"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        HeightRequest="250"
+                        WidthRequest="250"
+                        ForegroundColor="Black"
+                        BackgroundColor="White"
+                        Format="QrCode"
+                        Value=""
+                        CharacterSet="UTF-8"
+                        BarcodeMargin="2" />
+                    
+                    <StackLayout Orientation="Horizontal" 
+                                 HorizontalOptions="Center" 
+                                 Spacing="10">
+                        <Button Text="Save to Gallery" 
+                                BackgroundColor="#28a745" 
+                                TextColor="White" 
+                                CornerRadius="8" 
+                                HeightRequest="40" 
+                                WidthRequest="120" 
+                                FontSize="14" 
+                                Clicked="SaveToGallery_Clicked" />
+                        
+                        <Button Text="Share" 
+                                BackgroundColor="#17a2b8" 
+                                TextColor="White" 
+                                CornerRadius="8" 
+                                HeightRequest="40" 
+                                WidthRequest="80" 
+                                FontSize="14" 
+                                Clicked="ShareQRCode_Clicked" />
+                    </StackLayout>
+                </StackLayout>
+            </Border>
+            
+            <!-- Status Message -->
+            <Label x:Name="StatusLabel" 
+                   Text="" 
+                   FontSize="14" 
+                   HorizontalOptions="Center" 
+                   TextColor="#666" 
+                   IsVisible="False" />
+            
+        </StackLayout>
+    </ScrollView>
+    
+</ContentPage>

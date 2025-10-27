@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="BigIslandBarcode.MaintenancePage"
+			 Title="Обслуживание">
+
+	<Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16">
+		<Label Text="Станок:"
+			   FontAttributes="Bold" />
+		<Label x:Name="MachineHeader" Grid.Row="1" />
+
+		<CollectionView x:Name="RecordsList" Grid.Row="2" Margin="0,12" SelectionMode="Single" SelectionChanged="OnRecordSelected">
+			<CollectionView.EmptyView>
+				<Label Text="Нет записей обслуживания" HorizontalOptions="Center" VerticalOptions="Center" />
+			</CollectionView.EmptyView>
+			<CollectionView.ItemTemplate>
+				<DataTemplate>
+					<Grid Padding="8" ColumnDefinitions="*" RowDefinitions="Auto,Auto,Auto">
+						<Label Text="{Binding PerformedAtUtc}" FontAttributes="Bold" />
+						<Label Grid.Row="1" Text="{Binding PerformedBy}" />
+						<Label Grid.Row="2" Text="{Binding WorkDescription}" LineBreakMode="WordWrap" />
+					</Grid>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+
+		<Border Grid.Row="3" StrokeThickness="1" Padding="12">
+			<VerticalStackLayout Spacing="8">
+				<Entry x:Name="PerformedByEntry" Placeholder="Мастер" />
+				<Entry x:Name="DescriptionEntry" Placeholder="Что сделано" />
+				<Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+					<Entry x:Name="BearingWearEntry" Placeholder="Износ подшипника %" Keyboard="Numeric" />
+					<Entry Grid.Column="1" x:Name="BeltStretchEntry" Placeholder="Растяжение ремня мм" Keyboard="Numeric" />
+					<Entry Grid.Column="2" x:Name="TemperatureEntry" Placeholder="Температура °C" Keyboard="Numeric" />
+				</Grid>
+				<Button Text="Добавить запись" Clicked="OnAddRecordClicked" />
+			</VerticalStackLayout>
+		</Border>
+	</Grid>
+</ContentPage>
+
+

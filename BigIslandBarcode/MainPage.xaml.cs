@@ -37,6 +37,12 @@ namespace BigIslandBarcode
                     
                     // Update Label
                     ResultLabel.Text = $"Barcodes: {first.Format} -> {first.Value}";
+
+					// Navigate to maintenance page if QR content looks like machine id
+					if (!string.IsNullOrWhiteSpace(first.Value))
+					{
+						Navigation.PushAsync(new MaintenancePage(first.Value));
+					}
 				});
 			}
 		}
@@ -49,6 +55,18 @@ namespace BigIslandBarcode
 		void TorchButton_Clicked(object sender, EventArgs e)
 		{
 			barcodeView.IsTorchOn = !barcodeView.IsTorchOn;
+		}
+
+		async void ScanQRButton_Clicked(object sender, EventArgs e)
+		{
+			// This is the current scanning functionality
+			// The camera view is already visible, so we just ensure it's active
+			barcodeView.IsVisible = true;
+		}
+
+		async void GenerateQRButton_Clicked(object sender, EventArgs e)
+		{
+			await Navigation.PushAsync(new QRGeneratorPage());
 		}
 	}
 }

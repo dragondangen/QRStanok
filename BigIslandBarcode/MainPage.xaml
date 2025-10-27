@@ -4,10 +4,10 @@
 	x:Class="BigIslandBarcode.MainPage"
 	BackgroundColor="#000000">
 
-	<Grid RowDefinitions="1*,3*,1*">
+	<Grid RowDefinitions="1*,2*,1*,Auto">
 
 		<zxing:CameraBarcodeReaderView
-			Grid.Row="0" Grid.RowSpan="3"
+			Grid.Row="0" Grid.RowSpan="4"
 			x:Name="barcodeView"
 			BarcodesDetected="BarcodesDetected"
 			 />
@@ -15,13 +15,13 @@
 		<Grid
 			Grid.Row="0"
 			BackgroundColor="#aa000000">
-			<Label x:Name="ResultLabel" Grid.Row="2" Text="Top text..." HorizontalOptions="Center" VerticalOptions="Center" TextColor="White" />
+			<Label x:Name="ResultLabel" Grid.Row="2" Text="Top text..." HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"  />
 		</Grid>
 
 		<Grid
-			Grid.Row="3"
+			Grid.Row="2"
 			BackgroundColor="#aa000000"
-			Padding="20"
+			Padding="10"
 			ColumnDefinitions="Auto,*,Auto">
 
 			<Button Text="🔄️" Grid.Column="0" BackgroundColor="#aa000000" CornerRadius="8" BorderColor="Black" Clicked="SwitchCameraButton_Clicked" />
@@ -35,12 +35,35 @@
 				WidthRequest="100"
 				ForegroundColor="DarkBlue"
 				Format="QrCode"
-				Value="测试中文 Test UTF-8"
+				Value="测试中文 Test UTF-8" 
 				CharacterSet="UTF-8"
 				BarcodeMargin="1" />
 
 			<Button Text="💡" Grid.Column="2" BackgroundColor="#aa000000" CornerRadius="8" BorderColor="Black" Clicked="TorchButton_Clicked" />
 		</Grid>
+
+		<!-- Navigation Buttons -->
+		<StackLayout Grid.Row="3" 
+					 BackgroundColor="#aa000000" 
+					 Padding="20" 
+					 Spacing="10"
+					 Orientation="Horizontal"
+					 HorizontalOptions="Center">
+			<Button Text="📱 Scan QR" 
+					BackgroundColor="#007bff" 
+					TextColor="White" 
+					CornerRadius="8" 
+					Padding="15,10" 
+					FontSize="14" 
+					Clicked="ScanQRButton_Clicked" />
+			<Button Text="🔧 Generate QR" 
+					BackgroundColor="#28a745" 
+					TextColor="White" 
+					CornerRadius="8" 
+					Padding="15,10" 
+					FontSize="14" 
+					Clicked="GenerateQRButton_Clicked" />
+		</StackLayout>
 
 	</Grid>
 	

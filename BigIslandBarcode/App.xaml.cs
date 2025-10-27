@@ -15,7 +15,8 @@ namespace BigIslandBarcode
 
 		protected override Window CreateWindow(IActivationState? activationState)
 		{
-			return new Window(new MainPage());
+			// Wrap root page in NavigationPage so PushAsync works
+			return new Window(new NavigationPage(new MainPage()));
 		}
 	}
 }
